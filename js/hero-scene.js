@@ -25,7 +25,7 @@
     canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
     canvas.style.width=width+'px'; canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.round(Math.min(380,Math.max(130,width*height/(coarse?8500:5400))));
+    const count=Math.round(Math.min(420,Math.max(190,width*height/(coarse?6200:4700)));
     particles.length=0;
     for(let i=0;i<count;i++){
       particles.push({x:rand(0,width),y:rand(0,height),vx:rand(-.13,.13),vy:rand(-.13,.13),phase:rand(0,Math.PI*2),radius:rand(.55,1.8),alpha:rand(.18,.72),color:palette[Math.floor(Math.random()*palette.length)]});
@@ -56,7 +56,7 @@
       const yBase=height*(.20+layer*.19);
       const grad=ctx.createLinearGradient(0,yBase-150,width,yBase+160);
       grad.addColorStop(0,'rgba(184,137,47,0)');
-      grad.addColorStop(.28,layer%2?'rgba(184,137,47,.035)':'rgba(215,177,105,.055)');
+      grad.addColorStop(.28,layer%2?'rgba(184,137,47,.035)':'rgba(215,177,105,.075)');
       grad.addColorStop(.62,layer===2?'rgba(123,105,155,.045)':'rgba(184,137,47,.018)');
       grad.addColorStop(1,'rgba(184,137,47,0)');
       ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(0,yBase);
@@ -70,7 +70,7 @@
 
     const gx=state.px< -1000?width*.5:state.px, gy=state.py< -1000?height*.5:state.py;
     const glow=ctx.createRadialGradient(gx,gy,0,gx,gy,Math.max(170,Math.min(width,height)*.48));
-    glow.addColorStop(0,'rgba(184,137,47,.105)');glow.addColorStop(.35,'rgba(184,137,47,.035)');glow.addColorStop(1,'rgba(184,137,47,0)');
+    glow.addColorStop(0,'rgba(184,137,47,.15)');glow.addColorStop(.35,'rgba(184,137,47,.035)');glow.addColorStop(1,'rgba(184,137,47,0)');
     ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
 
     const linkDist=coarse?72:112;
@@ -78,7 +78,7 @@
       const p=particles[i];
       if(!staticFrame){
         p.phase+=dt*.00022;p.vx+=Math.sin(t*.00018+p.phase)*.0018;p.vy+=Math.cos(t*.00016+p.phase)*.0018;
-        p.x+=p.vx*(coarse?.75:1);p.y+=p.vy*(coarse?.75:1);
+        p.x+=p.vx*(coarse ? 0.75 : 1);p.y+=p.vy*(coarse?.75:1);
         if(p.x< -8)p.x=width+8;if(p.x>width+8)p.x= -8;if(p.y< -8)p.y=height+8;if(p.y>height+8)p.y= -8;
         if(hasPointer){const dx=p.x-state.px,dy=p.y-state.py,d2=dx*dx+dy*dy;if(d2<18000&&d2>1){const d=Math.sqrt(d2),force=(1-d/134)*.018;p.x+=dx/d*force*18;p.y+=dy/d*force*18;}}
         p.vx*=.995;p.vy*=.995;
@@ -88,7 +88,7 @@
       ctx.arc(p.x,p.y,p.radius*(hasPointer?1.22:1),0,Math.PI*2);ctx.fill();
       for(let j=i+1;j<particles.length;j++){
         const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy;
-        if(d2<linkDist*linkDist){const d=Math.sqrt(d2),a=(1-d/linkDist)*.17;ctx.strokeStyle='rgba(196,158,91,'+a+')';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+        if(d2<linkDist*linkDist){const d=Math.sqrt(d2),a=(1-d/linkDist)*.22;ctx.strokeStyle='rgba(196,158,91,'+a+')';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
       }
     }
     for(let k=0;k<7;k++){
