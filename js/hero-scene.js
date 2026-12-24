@@ -25,7 +25,7 @@
     canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
     canvas.style.width=width+'px'; canvas.style.height=height+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.round(Math.min(420,Math.max(190,width*height/(coarse?6200:4700)));
+    const count=Math.round(Math.min(420,Math.max(190,width*height/(coarse?6200:4700))));
     particles.length=0;
     for(let i=0;i<count;i++){
       particles.push({x:rand(0,width),y:rand(0,height),vx:rand(-.13,.13),vy:rand(-.13,.13),phase:rand(0,Math.PI*2),radius:rand(.55,1.8),alpha:rand(.18,.72),color:palette[Math.floor(Math.random()*palette.length)]});
