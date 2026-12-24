@@ -1,220 +1,113 @@
 /**
- * hero-scene.js — WebGL hero background for fahadibrahim93.github.io
- * Three.js particle nebula + wireframe geometry, mouse-reactive.
- *
- * UPGRADED: Camera path now responds to scroll depth via __scrollProgress
- * (driven by cinematic.js / Lenis). Particles and geometry rotate based on
- * scroll position, creating a "fly-through" effect as user scrolls.
- *
- * Guardrails: DPR cap, pause when offscreen/hidden, reduced-motion skip,
- * mobile skip (CSS aurora carries the look), try/catch WebGL fallback.
- *
- * PERF: Three.js (~735KB) is dynamically imported ONLY after shouldRun()
- * passes, so mobile / reduced-motion users never download it.
+ * Hope Theory Labs — responsive interactive particle field.
+ * Lightweight Canvas 2D; no external libraries, no WebGL dependency.
+ * Pointer/touch interaction, adaptive density, visibility and reduced-motion guards.
  */
+(() => {
+  const canvas = document.getElementById('hero-canvas');
+  const hero = document.querySelector('.hero');
+  if (!canvas || !hero) return;
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+  if (!ctx) return;
 
-const canvas = document.getElementById('hero-canvas');
-const hero = document.querySelector('.hero');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const state = { pointerX:-9999, pointerY:-9999, px:-9999, py:-9999, active:true, visible:true, time:0 };
+  const particles = [];
+  let raf=0, last=0, width=0, height=0;
+  const palette=[[184,137,47],[215,177,105],[238,224,194],[123,105,155],[238,240,242]];
+  const rand=(a,b)=>a+Math.random()*(b-a);
 
-function shouldRun() {
-  if (!canvas || !hero) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  // Desktop-class viewports only — phones get the CSS aurora layer
-  if (window.innerWidth < 900) return false;
-  return true;
-}
-
-if (shouldRun()) {
-  // Lazy-load the heavy Three.js bundle only when we'll actually use it
-  import('./vendor/three.module.min.js')
-    .then((THREE) => {
-      try {
-        initScene(THREE);
-      } catch (err) {
-        // WebGL unavailable — canvas stays transparent, CSS aurora remains.
-        console.info('[hero-scene] WebGL init skipped:', err.message);
-      }
-    })
-    .catch((err) => {
-      console.info('[hero-scene] Three.js load skipped:', err.message);
-    });
-}
-
-function initScene(THREE) {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: 'low-power'
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  renderer.setClearColor(0x000000, 0);
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a0a0f, 0.016);
-
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
-  camera.position.set(0, 0, 30);
-
-  // ---------- Particle nebula ----------
-  const COUNT = 1400;
-  const positions = new Float32Array(COUNT * 3);
-  const colors = new Float32Array(COUNT * 3);
-  // Particle palette — warm gold + violet premium (no neon cyan/green)
-  const gold   = new THREE.Color(0xc8a97e);
-  const violet = new THREE.Color(0x8b5cf6);
-  const warm   = new THREE.Color(0xf4f4f5);
-
-  for (let i = 0; i < COUNT; i++) {
-    const r = 18 + Math.random() * 26;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta) * 1.4;
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
-    positions[i * 3 + 2] = r * Math.cos(phi) * 0.8 - 6;
-
-    const roll = Math.random();
-    const c = roll < 0.55 ? gold : roll < 0.85 ? violet : warm;
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const pMat = new THREE.PointsMaterial({
-    size: 0.14,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.75,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
-
-  // ---------- Wireframe centerpiece — gold + violet ----------
-  const icoOuter = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(9, 1),
-    new THREE.MeshBasicMaterial({
-      color: 0xc8a97e, wireframe: true, transparent: true, opacity: 0.18
-    })
-  );
-  const icoInner = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(13.5, 0),
-    new THREE.MeshBasicMaterial({
-      color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.10
-    })
-  );
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(16, 0.03, 8, 120),
-    new THREE.MeshBasicMaterial({
-      color: 0xc8a97e, transparent: true, opacity: 0.18
-    })
-  );
-  ring.rotation.x = Math.PI / 2.4;
-  scene.add(icoOuter, icoInner, ring);
-
-  // ---------- Interaction state ----------
-  const mouse = { x: 0, y: 0 };
-  const eased = { x: 0, y: 0 };
-  window.addEventListener('pointermove', (e) => {
-    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
-  }, { passive: true });
-
-  // ---------- Resize ----------
   function resize() {
-    const w = hero.clientWidth;
-    const h = hero.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    const rect=hero.getBoundingClientRect();
+    width=Math.max(1,rect.width); height=Math.max(1,rect.height);
+    const dpr=Math.min(window.devicePixelRatio||1,coarse?1.35:1.6);
+    canvas.width=Math.round(width*dpr); canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+'px'; canvas.style.height=height+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.round(Math.min(420,Math.max(190,width*height/(coarse?6200:4700))));
+    particles.length=0;
+    for(let i=0;i<count;i++){
+      particles.push({x:rand(0,width),y:rand(0,height),vx:rand(-.13,.13),vy:rand(-.13,.13),phase:rand(0,Math.PI*2),radius:rand(.55,1.8),alpha:rand(.18,.72),color:palette[Math.floor(Math.random()*palette.length)]});
+    }
+    draw(0,true);
   }
-  resize();
-  window.addEventListener('resize', resize);
+  function pointer(e){
+    const r=hero.getBoundingClientRect();
+    state.pointerX=e.clientX-r.left; state.pointerY=e.clientY-r.top;
+  }
+  hero.addEventListener('pointermove',pointer,{passive:true});
+  hero.addEventListener('pointerleave',()=>{state.pointerX=-9999;state.pointerY=-9999;},{passive:true});
+  hero.addEventListener('pointerdown',pointer,{passive:true});
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',()=>{state.active=!document.hidden;if(state.active)start();});
+  const observer=new IntersectionObserver(entries=>{state.visible=entries[0].isIntersecting;if(state.visible)start();else stop();},{threshold:.01});
+  observer.observe(hero);
 
-  // ---------- Pause when offscreen or tab hidden ----------
-  let inView = true;
-  new IntersectionObserver((entries) => {
-    inView = entries[0].isIntersecting;
-  }, { threshold: 0 }).observe(hero);
+  function draw(dt,staticFrame=false){
+    ctx.clearRect(0,0,width,height);
+    const t=state.time, hasPointer=state.pointerX>-1000;
+    state.px+=((hasPointer?state.pointerX:width*.5)-state.px)*.055;
+    state.py+=((hasPointer?state.pointerY:height*.5)-state.py)*.055;
 
-  let running = true;
-  document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-  });
+    // Layered aurora ribbons give the field depth without obscuring the copy.
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(let layer=0;layer<4;layer++){
+      const yBase=height*(.20+layer*.19);
+      const grad=ctx.createLinearGradient(0,yBase-150,width,yBase+160);
+      grad.addColorStop(0,'rgba(184,137,47,0)');
+      grad.addColorStop(.28,layer%2?'rgba(184,137,47,.035)':'rgba(215,177,105,.075)');
+      grad.addColorStop(.62,layer===2?'rgba(123,105,155,.045)':'rgba(184,137,47,.018)');
+      grad.addColorStop(1,'rgba(184,137,47,0)');
+      ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(0,yBase);
+      for(let x=0;x<=width+24;x+=24){
+        const wave=Math.sin(x*.004+t*.00022+layer*1.7)*34+Math.sin(x*.009-t*.00016+layer)*15;
+        ctx.lineTo(x,yBase+wave);
+      }
+      ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
 
-  // ---------- Scroll fade (legacy, enhanced by cinematic.js parallax) ----------
-  let scrollFade = 1;
-  function onScroll() {
-    const y = window.scrollY;
-    const h = hero.clientHeight || 1;
-    scrollFade = Math.max(0, 1 - y / (h * 0.85));
-    // Don't set canvas opacity here — cinematic.js handles hero parallax fade
-    // Only set it if cinematic.js hasn't loaded (fallback)
-    if (!window.__scrollProgress && window.__scrollProgress !== 0) {
-      canvas.style.opacity = scrollFade.toFixed(3);
+    const gx=state.px< -1000?width*.5:state.px, gy=state.py< -1000?height*.5:state.py;
+    const glow=ctx.createRadialGradient(gx,gy,0,gx,gy,Math.max(170,Math.min(width,height)*.48));
+    glow.addColorStop(0,'rgba(184,137,47,.15)');glow.addColorStop(.35,'rgba(184,137,47,.035)');glow.addColorStop(1,'rgba(184,137,47,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+
+    const linkDist=coarse?72:112;
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      if(!staticFrame){
+        p.phase+=dt*.00022;p.vx+=Math.sin(t*.00018+p.phase)*.0018;p.vy+=Math.cos(t*.00016+p.phase)*.0018;
+        p.x+=p.vx*(coarse ? 0.75 : 1);p.y+=p.vy*(coarse ? 0.75 : 1);
+        if(p.x< -8)p.x=width+8;if(p.x>width+8)p.x= -8;if(p.y< -8)p.y=height+8;if(p.y>height+8)p.y= -8;
+        if(hasPointer){const dx=p.x-state.px,dy=p.y-state.py,d2=dx*dx+dy*dy;if(d2<18000&&d2>1){const d=Math.sqrt(d2),force=(1-d/134)*.018;p.x+=dx/d*force*18;p.y+=dy/d*force*18;}}
+        p.vx*=.995;p.vy*=.995;
+      }
+      const [r,g,b]=p.color,twinkle=.72+Math.sin(t*.001+p.phase)*.22;
+      ctx.beginPath();ctx.fillStyle='rgba('+r+','+g+','+b+','+(p.alpha*twinkle)+')';
+      ctx.arc(p.x,p.y,p.radius*(hasPointer?1.22:1),0,Math.PI*2);ctx.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy;
+        if(d2<linkDist*linkDist){const d=Math.sqrt(d2),a=(1-d/linkDist)*.22;ctx.strokeStyle='rgba(196,158,91,'+a+')';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+      }
+    }
+    for(let k=0;k<7;k++){
+      const x=(.12+k*.125)*width+Math.sin(t*.00017+k*2)*24;
+      const y=height*(.18+(k%3)*.27)+Math.cos(t*.0002+k)*18;
+      const pulse=2.2+(Math.sin(t*.001+k)*.5+.5)*2.4;
+      const halo=ctx.createRadialGradient(x,y,0,x,y,18);
+      halo.addColorStop(0,'rgba(226,190,120,.35)');halo.addColorStop(1,'rgba(184,137,47,0)');
+      ctx.fillStyle=halo;ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='rgba(238,224,194,.75)';ctx.beginPath();ctx.arc(x,y,pulse*.45,0,Math.PI*2);ctx.fill();
     }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // ---------- Render loop ----------
-  const clock = new THREE.Clock();
-  renderer.setAnimationLoop(() => {
-    if (!running || !inView || scrollFade <= 0.01) return;
-    const t = clock.getElapsedTime();
-
-    // Read scroll progress from cinematic.js (0..1 through hero)
-    const sp = window.__scrollProgress || 0;
-
-    eased.x += (mouse.x - eased.x) * 0.04;
-    eased.y += (mouse.y - eased.y) * 0.04;
-
-    // Scroll-driven particle rotation (the "fly-through" effect)
-    // As user scrolls, the nebula rotates faster and the camera pushes forward
-    const scrollRotY = sp * Math.PI * 0.6;  // up to 108° rotation
-    const scrollRotX = sp * 0.3;
-    particles.rotation.y = t * 0.02 + eased.x * 0.12 + scrollRotY;
-    particles.rotation.x = eased.y * 0.08 + scrollRotX;
-
-    // Wireframe geometry responds to scroll — orbits widen, rotation accelerates
-    const scrollBoost = 1 + sp * 2.5; // 1x → 3.5x rotation speed
-    icoOuter.rotation.y = t * 0.08 * scrollBoost;
-    icoOuter.rotation.x = t * 0.04 * scrollBoost;
-    icoInner.rotation.y = -t * 0.05 * scrollBoost;
-    icoInner.rotation.z = t * 0.03 * scrollBoost;
-    ring.rotation.z = t * 0.06 * scrollBoost;
-
-    // Scale geometry with scroll (pull back, then zoom through)
-    const scrollScale = 1 + sp * 0.4;
-    icoOuter.scale.setScalar(scrollScale);
-    icoInner.scale.setScalar(scrollScale * 1.1);
-    ring.scale.setScalar(scrollScale * 0.9);
-
-    // Camera path: mouse reactive + scroll-driven depth + Y descent
-    // As scroll increases, camera pushes forward (Z decreases) and descends
-    const camZ = 30 - sp * 18;        // 30 → 12 (zoom into the scene)
-    const camY = -sp * 6;             // gentle descent
-    const camX = eased.x * 2.2 + sp * eased.x * 3; // wider mouse sway with scroll
-
-    camera.position.x += (camX - camera.position.x) * 0.06;
-    camera.position.y += (camY - eased.y * 1.6 - camera.position.y) * 0.06;
-    camera.position.z += (camZ - camera.position.z) * 0.06;
-    camera.lookAt(0, 0, -sp * 4);
-
-    // Particle opacity pulses with scroll
-    pMat.opacity = 0.75 - sp * 0.3;
-
-    // Ring opacity brightens as you approach
-    ring.material.opacity = 0.22 + sp * 0.15;
-
-    renderer.render(scene, camera);
-  });
-
-  // Signal success for tests/debugging
-  canvas.dataset.webgl = 'active';
-}
+  function frame(now){
+    if(!state.active||!state.visible){raf=0;return;}
+    const dt=Math.min(40,now-last||16);last=now;state.time+=dt;draw(dt);
+    if(!reduced)raf=requestAnimationFrame(frame);
+  }
+  function start(){if(reduced||raf||!state.active||!state.visible)return;last=performance.now();raf=requestAnimationFrame(frame);}
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  resize();if(reduced)draw(0,true);else start();
+  canvas.dataset.scene='ready';
+})();
