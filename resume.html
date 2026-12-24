@@ -1,282 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Résumé — Fahad Ibrahim | Full-Stack Developer</title>
-<meta name="description" content="Résumé of Fahad Ibrahim — Junior Developer · QA · Technical Support (React, TypeScript). Dhaka, Bangladesh. Open to remote roles." />
-<link rel="canonical" href="https://fahadibrahim93.github.io/resume.html" />
-<meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#09090b" />
-<meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="manifest" href="/site.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" rel="stylesheet" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
-
-<!-- Open Graph -->
-<meta property="og:type" content="profile" />
-<meta property="og:url" content="https://fahadibrahim93.github.io/resume.html" />
-<meta property="og:title" content="Résumé — Fahad Ibrahim" />
-<meta property="og:description" content="Junior Developer · QA · Technical Support (React, TypeScript). Dhaka, Bangladesh. Open to remote roles." />
-<meta property="og:image" content="https://fahadibrahim93.github.io/images/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Résumé — Fahad Ibrahim" />
-<meta name="twitter:description" content="Junior Developer · QA · Technical Support résumé (React, TypeScript). Dhaka, Bangladesh." />
-<meta name="twitter:image" content="https://fahadibrahim93.github.io/images/og.png" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fahad Ibrahim — Full-Stack Developer | AI Automation</title>
+<meta name="description" content="Fahad Ibrahim's résumé: full-stack developer and independent product builder focused on React, TypeScript, Python, workflow automation, testing, and product engineering. Based in Dhaka, Bangladesh; open to eligible remote roles.">
+<link rel="canonical" href="https://fahadibrahim93.github.io/resume.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#101a29">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Fahad Ibrahim — Full-Stack Developer & AI Automation">
+<meta property="og:description" content="Full-stack product engineering, workflow automation, testing, and delivery.">
+<meta property="og:url" content="https://fahadibrahim93.github.io/resume.html">
+<meta property="og:image" content="https://fahadibrahim93.github.io/images/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #09090b;
-    --surface: #0f0f12;
-    --card: #141418;
-    --card2: #1a1a1f;
-    --border: rgba(255,255,255,0.07);
-    --border-hover: rgba(255,255,255,0.14);
-    --accent: #c8a97e;
-    --accent-glow: rgba(200,169,126,0.15);
-    --violet: #8b5cf6;
-    --violet-glow: rgba(139,92,246,0.12);
-    --green: #34d399;
-    --text: #f4f4f5;
-    --text-secondary: #a1a1aa;
-    --muted: #71717a;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background: var(--bg); color: var(--text); font-family:'Inter',sans-serif; line-height:1.55; }
-  a { color: var(--accent); text-decoration:none; }
-  .toolbar {
-    max-width: 820px; margin: 0 auto; padding: 20px 24px;
-    display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
-  }
-  .toolbar a.back { font-size:13px; font-weight:600; }
-  .toolbar button {
-    background: rgba(200,169,126,0.1); color: var(--accent); border:1px solid rgba(200,169,126,0.4);
-    padding:10px 20px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer;
-  }
-  .page {
-    max-width: 820px; margin: 0 auto 60px; padding: 48px;
-    background: var(--card); border:1px solid var(--border); border-radius:14px;
-  }
-  h1 { font-size:32px; font-weight:800; letter-spacing:-1px; }
-  .role { color: var(--accent); font-weight:600; font-size:16px; margin-top:4px; }
-  .contact-line { color: var(--muted); font-size:13px; margin-top:10px; }
-  .contact-line a { color: var(--muted); }
-  .contact-line a:hover { color: var(--accent); }
-  h2 {
-    font-size:12px; letter-spacing:2.5px; text-transform:uppercase; color: var(--accent);
-    margin: 32px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border);
-  }
-  .summary { font-size:14px; color: var(--text); }
-  .job { margin-bottom:20px; }
-  .job-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
-  .job-head h3 { font-size:15px; font-weight:700; }
-  .job-head .co { color: var(--accent); font-weight:500; font-size:13px; }
-  .job-head .date { color: var(--muted); font-size:12px; font-family:'JetBrains Mono',monospace; }
-  .job ul { list-style:none; margin-top:8px; }
-  .job li { font-size:13.5px; padding:3px 0 3px 18px; position:relative; color: var(--text); }
-  .job li::before { content:'\25b9'; position:absolute; left:0; color: var(--green); font-weight:700; }
-  .skills-row { display:grid; grid-template-columns:140px 1fr; gap:8px; font-size:13.5px; padding:5px 0; }
-  .skills-row .k { color: var(--muted); font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:1px; padding-top:2px; }
-  .metric-strip { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
-  .metric { background: rgba(200,169,126,0.05); border:1px solid var(--border); border-radius:8px; padding:10px 16px; text-align:center; }
-  .metric .v { font-family:'JetBrains Mono',monospace; font-weight:700; color: var(--green); font-size:16px; }
-  .metric .l { font-size:10px; color: var(--muted); text-transform:uppercase; letter-spacing:1px; }
-
-  /* ================================================================
-     BENTO CAPABILITIES — editorial cards, scannable
-     ================================================================ */
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .bento-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 22px;
-    transition: transform .35s cubic-bezier(.4,0,.2,1), border-color .35s ease, box-shadow .4s ease;
-    display: flex; flex-direction: column; gap: 10px;
-    transform-style: preserve-3d; perspective: 1000px;
-  }
-  .bento-card:hover {
-    border-color: rgba(200,169,126,0.28);
-    transform: translateY(-4px);
-    box-shadow: 0 24px 56px rgba(0,0,0,0.45), 0 0 0 1px rgba(200,169,126,0.08) inset;
-  }
-  .bento-icon { font-size: 22px; opacity: 0.9; }
-  .bento-tags span { color: var(--text-secondary); }
-  .job .lk { color: var(--accent); }
-  .sep { color: var(--muted); padding:0 3px; }
-  .bento-card h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
-  .bento-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
-  .bento-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .bento-tags span {
-    padding: 4px 10px; background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border); border-radius: 6px;
-    font-size: 11px; font-family: 'JetBrains Mono', monospace;
-    color: var(--text-secondary); font-weight: 500;
-  }
-
-  @media (max-width: 720px) {
-    .bento-grid { grid-template-columns: 1fr; }
-  }
-  @media print {
-    body { background:#fff; color:#111; }
-    .toolbar { display:none; }
-    .page { border:none; background:#fff; padding:0; max-width:100%; }
-    h2 { color:#0a7a85; border-color:#ddd; }
-    .role, .job-head .co, a { color:#0a7a85; }
-    .job li::before { color:#0a7a85; }
-    .metric { border-color:#ddd; background:#f6f6f6; }
-    .metric .v { color:#0a7a85; }
-    .contact-line, .contact-line a, .skills-row .k, .metric .l { color:#555; }
-    .summary, .job li, .skills-row { color:#222; }
-    h1 { color:#111; }
-  }
-  @media (max-width:640px){ .page{ padding:28px 20px; } }
-</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Fahad Ibrahim",
-  "url": "https://fahadibrahim93.github.io/",
-  "image": "https://fahadibrahim93.github.io/images/og.png",
-  "jobTitle": "Junior Developer",
-  "email": "mailto:hopetheorybd@gmail.com",
-  "sameAs": [
-    "https://github.com/FahadIbrahim93",
-    "https://linkedin.com/in/hopetheory-",
-    "https://x.com/HopeTheory__",
-    "https://x.com/AgentHope__"
-  ]
+:root{--ink:#172235;--muted:#596579;--line:#dce2e9;--accent:#9a7134;--paper:#fff;--wash:#f4f6f8}
+*{box-sizing:border-box}
+html{background:#e9edf2}
+body{margin:0;padding:28px 16px;color:var(--ink);font:14px/1.55 Inter,Arial,sans-serif}
+.toolbar{max-width:900px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar a,.toolbar button{font:600 12px Inter,Arial,sans-serif;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:10px 14px;background:#fff;color:var(--ink);cursor:pointer}
+.toolbar .download{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sheet{max-width:900px;margin:0 auto;background:var(--paper);padding:42px 48px;box-shadow:0 12px 40px #17223518}
+header{border-bottom:2px solid var(--ink);padding-bottom:17px;margin-bottom:18px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-1.2px;margin:0 0 5px}
+.role{font-weight:700;color:var(--accent);font-size:14px}
+.contact{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7}
+a{color:inherit;text-decoration:none}
+section{margin-top:17px;break-inside:avoid}
+h2{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:5px;margin:0 0 8px}
+p{margin:0 0 6px}
+.summary{font-size:12.3px}
+.skills p{font-size:11.4px;margin:3px 0}
+.skills strong{display:inline-block;min-width:112px}
+.entry{margin:0 0 11px;break-inside:avoid}
+.entry-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.entry-head strong{font-size:12px}
+.date{font-size:10px;color:var(--muted);white-space:nowrap}
+.sub{font-size:10.5px;color:var(--muted);margin:1px 0 4px}
+ul{margin:4px 0 0;padding-left:17px}
+li{font-size:11.3px;margin:2px 0}
+.project-title{font-size:11.8px;font-weight:700}
+.project-meta{font-size:10px;color:var(--muted);margin:1px 0 3px}
+.footer{font-size:9.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:18px}
+@media(max-width:640px){body{padding:0}.toolbar{padding:12px}.sheet{padding:26px 20px;box-shadow:none}h1{font-size:26px}.entry-head{display:block}}
+@media print{
+ @page{size:A4;margin:13mm 13mm}
+ html,body{background:#fff;padding:0}
+ .toolbar{display:none}
+ .sheet{max-width:none;padding:0;box-shadow:none}
+ a{color:inherit;text-decoration:none}
+ section,.entry{break-inside:avoid}
 }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fahad Ibrahim","url":"https://fahadibrahim93.github.io/","jobTitle":"Full-Stack Developer","email":"mailto:hopetheorybd@gmail.com","sameAs":["https://github.com/FahadIbrahim93","https://linkedin.com/in/hopetheory-"]}
 </script>
 </head>
 <body>
-
-<div class="toolbar">
-  <a class="back" href="/">← Back to Portfolio</a>
-  <button onclick="window.print()">🖨 Print / Save as PDF</button>
-  <a href="/Fahad_Ibrahim_Resume.pdf" target="_blank" rel="noopener" class="btn-primary">📄 Download PDF Resume</a>
+<nav class="toolbar" aria-label="Résumé actions">
+<a href="/">← Portfolio</a>
+<div>
+<button type="button" onclick="window.print()">Print / Save as PDF</button>
+<a class="download" href="/Fahad_Ibrahim_Resume.pdf">Download PDF résumé</a>
 </div>
-
-<div class="page">
-  <h1>Fahad Ibrahim</h1>
-  <div class="role">Junior Developer · QA · Technical Support — React · TypeScript</div>
-  <div class="contact-line">
-    Dhaka, Bangladesh (UTC+6) · <a href="tel:+8801670944800">+880 1670-944800</a> · <a href="mailto:hopetheorybd@gmail.com">hopetheorybd@gmail.com</a> ·
-    <a href="https://github.com/FahadIbrahim93">github.com/FahadIbrahim93</a> ·
-    <a href="https://linkedin.com/in/hopetheory-">linkedin.com/in/hopetheory-</a> ·
-    <a href="https://fahadibrahim93.github.io">fahadibrahim93.github.io</a>
-  </div>
-
-  <h2>Summary</h2>
-  <p class="summary">Junior developer with a year as a Junior Developer at GreenTech BD, now building and shipping my own React/TypeScript projects under Hope Theory. I write tests (Vitest, Playwright), set up CI and deploy to Vercel and Firebase; projects include an <span style="white-space:nowrap">e-commerce</span> app with unit and E2E tests, and a grocery PWA designed for a 1,700-family residential complex (pilot target). Years of community admin and player support as Head Admin of RGC Asia. Fluent English, native Bengali, 90–100 WPM typing.</p>
-  <div class="metric-strip">
-    <div class="metric"><div class="v">5</div><div class="l">Live Projects</div></div>
-    <div class="metric"><div class="v">148</div><div class="l">Tournaments Hosted</div></div>
-  </div>
-
-  <h2>Experience</h2>
-  <div class="job">
-    <div class="job-head">
-      <div><h3>Independent Developer &amp; Founder</h3><div class="co">Hope Theory</div></div>
-      <div class="date">2023 – Present</div>
-    </div>
-    <ul>
-      <li><strong>BugSmasher:</strong> React 19 + TypeScript + Firebase arcade game — auth, XP, 16 achievements, server-authoritative real-time leaderboards with one-time session tokens. Tests and CI tracked in repo STATUS.md; offline-first PWA.</li>
-      <li><strong>RollON:</strong> e-commerce app — catalog, cart, variants, checkout, admin dashboard. Unit and Playwright E2E tests, WCAG 2.1 AA, CSP-hardened, GitHub Actions CI green.</li>
-      <li><strong>JG Mart:</strong> hyperlocal grocery PWA designed for a 1,700-family complex (pilot target) — WhatsApp-native ordering, bilingual UI, 82 products, order tracking, operator dispatch. Vanilla JS, service-worker cached.</li>
-      <li><strong>EMBERFALL</strong> — a zero-build HTML5 canvas arcade shooter (graze-to-score, 8 worlds, 5 bosses, offline PWA, MIT) — and <strong>Nix</strong>, a single-file canvas mini-game. Both built and deployed solo (links below).</li>
-      <li>Handle each project end to end: planning, implementation, testing, CI and deployment (Vercel / Firebase Hosting / GitHub Pages).</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div class="job-head">
-      <div><h3>Independent Trading &amp; Mining</h3><div class="co">Self-Employed</div></div>
-      <div class="date">Nov 2021 – 2023</div>
-    </div>
-    <ul>
-      <li>Built and ran a 6× RTX 3060 Ti Ethereum mining rig on 2 PSUs from Nov 2021 until the Merge (Sept 2022): hardware assembly, power, thermals, OS/miner setup and uptime monitoring. Independent trading after the Merge.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div class="job-head">
-      <div><h3>Junior Developer</h3><div class="co">GreenTech BD</div></div>
-      <div class="date">Dec 2020 – Nov 2021</div>
-    </div>
-    
-  </div>
-  <div class="job">
-    <div class="job-head">
-      <div><h3>Head Admin</h3><div class="co">Ranked Gaming Client (RGC) Asia — Dota 1</div></div>
-      <div class="date">pre-2015</div>
-    </div>
-    <ul>
-      <li>Hosted and administered 148 online Dota tournaments; community moderation and player support.</li>
-    </ul>
-  </div>
-  <div class="job">
-    <div class="job-head">
-      <div><h3>Competitive Player (Dota / CS)</h3><div class="co">Bangladesh</div></div>
-      <div class="date">2007 – ~2014</div>
-    </div>
-    <ul>
-      <li>Played for several well-known Bangladeshi teams, later the clan mYm.</li>
-    </ul>
-  </div>
-
-  <h2>Portfolio</h2>
-  <div class="job">
-  <ul>
-    <li><strong>EMBERFALL</strong> — live: <a class="lk" href="https://emberfall-game-two.vercel.app">emberfall-game-two.vercel.app</a> · source: <a class="lk" href="https://github.com/FahadIbrahim93/emberfall">github.com/FahadIbrahim93/emberfall</a></li>
-    <li><strong>BugSmasher</strong> — live: <a class="lk" href="https://bugsmasher-hopetheory.vercel.app">bugsmasher-hopetheory.vercel.app</a> · React 19, Firebase, Canvas 2D, PWA</li>
-    <li><strong>RollON</strong> — live: <a class="lk" href="https://rollon-delta.vercel.app">rollon-delta.vercel.app</a> · React 19, TypeScript, Tailwind, Zustand, Playwright</li>
-    <li><strong>JG Mart</strong> — live: <a class="lk" href="https://jg-mart.vercel.app">jg-mart.vercel.app</a> · Vanilla JS PWA, Supabase, WhatsApp ordering</li>
-    <li><strong>Nix — Timeline Dodge</strong> — live: <a class="lk" href="https://viral-pet-nix.vercel.app">viral-pet-nix.vercel.app</a> · vanilla single-file HTML/Canvas game, 0 dependencies (not React)</li>
-  </ul>
+</nav>
+<main class="sheet">
+<header>
+<h1>Fahad Ibrahim</h1>
+<div class="role">FULL-STACK DEVELOPER | AI AUTOMATION &amp; PRODUCT ENGINEERING</div>
+<div class="contact">Dhaka, Bangladesh (UTC+6) · +880 1670-944800 · <a href="mailto:hopetheorybd@gmail.com">hopetheorybd@gmail.com</a><br>
+<a href="https://github.com/FahadIbrahim93">github.com/FahadIbrahim93</a> · <a href="https://fahadibrahim93.github.io">fahadibrahim93.github.io</a> · <a href="https://linkedin.com/in/hopetheory-">linkedin.com/in/hopetheory-</a></div>
+</header>
+<section>
+<h2>Professional Summary</h2>
+<p class="summary">Full-stack developer and independent product builder with hands-on experience designing, implementing, testing, documenting, and deploying web applications and workflow-automation prototypes. Works across React, TypeScript, JavaScript, Python, Node.js, PostgreSQL, Supabase, and Firebase. Focus areas include product architecture, data modeling, API integration, automated testing, CI/CD, accessibility, and offline-first applications. Comfortable owning work from requirements and technical planning through implementation and release.</p>
+</section>
+<section class="skills">
+<h2>Technical Skills</h2>
+<p><strong>Languages</strong>TypeScript, JavaScript, Python, SQL, HTML, CSS</p>
+<p><strong>Frontend</strong>React 19, Next.js, Vite, Tailwind CSS, TanStack Query, Zustand, Redux Toolkit</p>
+<p><strong>Backend &amp; Data</strong>Node.js, Express, FastAPI, REST APIs, PostgreSQL, Supabase, Firebase Auth/Firestore, SQLite, IndexedDB</p>
+<p><strong>Testing &amp; Delivery</strong>Vitest, Playwright, Jest, Supertest, Zod, GitHub Actions, Docker, CI/CD, accessibility testing, PWA</p>
+<p><strong>Automation</strong>Python CLI/dashboard workflows, data enrichment, evidence tracking, validation, human-in-the-loop approvals, AI-assisted development</p>
+</section>
+<section>
+<h2>Experience</h2>
+<div class="entry">
+<div class="entry-head"><strong>Independent Full-Stack Developer &amp; Founder · Hope Theory</strong><span class="date">2023–Present</span></div>
+<ul>
+<li>Design, build, document, test, and deploy independent software products and prototypes across web interfaces, backend services, data workflows, and browser applications.</li>
+<li>Own end-to-end technical delivery: requirements and scope, architecture notes, data models, implementation, automated tests, CI checks, deployment, and iteration.</li>
+<li>Develop AI-adjacent workflow automation prototypes, including local-first Python tools for prospect research, evidence organization, qualification, and human-reviewed sales preparation.</li>
+</ul>
 </div>
-
-  <h2>Skills</h2>
-
-  <div class="bento-grid">
-    <div class="bento-card"><h3>Frontend</h3><p>Component-based UI in strict TypeScript, with responsive layouts and motion.</p>
-      <div class="bento-tags"><span>React 19</span><span>TypeScript</span><span>Tailwind</span><span>GSAP</span><span>Vite</span></div></div>
-    <div class="bento-card"><h3>Backend &amp; Data</h3><p>Auth, APIs and real-time data with Supabase and Firebase.</p>
-      <div class="bento-tags"><span>Supabase</span><span>Firebase</span><span>Node.js</span><span>REST</span><span>Zustand</span></div></div>
-    <div class="bento-card"><h3>QA &amp; Testing</h3><p>Unit and end-to-end tests, CI checks and accessibility review on my own projects.</p>
-      <div class="bento-tags"><span>Vitest</span><span>Playwright</span><span>CI</span><span>WCAG 2.1 AA</span></div></div>
-    <div class="bento-card"><h3>AI Tooling</h3><p>AI-assisted coding, always reviewed and tested before shipping.</p>
-      <div class="bento-tags"><span>Claude Code</span></div></div>
-    <div class="bento-card"><h3>Interactive &amp; Canvas</h3><p>Browser games with Canvas 2D and WebAudio; offline-first PWAs.</p>
-      <div class="bento-tags"><span>Canvas 2D</span><span>WebAudio</span><span>PWA</span></div></div>
-    <div class="bento-card"><h3>Support &amp; Communication</h3><p>Community moderation, player support and PC hardware troubleshooting.</p>
-      <div class="bento-tags"><span>English (fluent)</span><span>Bengali (native)</span><span>90–100 WPM</span></div></div>
-  </div>
-
+<div class="entry">
+<div class="entry-head"><strong>Junior Developer · GreenTech BD</strong><span class="date">Dec 2020–Nov 2021</span></div>
+<p class="sub">Role and dates are included as listed in the existing résumé; detailed responsibilities are not expanded because supporting project details were not available.</p>
 </div>
-
-
-<footer style="text-align:center; padding:40px 24px; border-top:1px solid var(--border); margin-top:40px;">
-  <p style="margin-bottom:8px; font-weight:600;">Fahad Ibrahim · Hope Theory</p>
-  <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">"Never GIVE UP on your HOPES"</p>
-  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
-    <a href="mailto:hopetheorybd@gmail.com" style="color:var(--accent); text-decoration:none; font-size:13px;">📧 Email</a>
-    <a href="https://github.com/FahadIbrahim93" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-size:13px;">GitHub</a>
-    <a href="https://linkedin.com/in/hopetheory-" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-size:13px;">LinkedIn</a>
-    <a href="https://x.com/HopeTheory__" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-size:13px;">X @HopeTheory__ (personal)</a>
-    <a href="https://x.com/AgentHope__" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none; font-size:13px;">X @AgentHope__ (AI agent build journal)</a>
-    <a href="/case-studies.html" style="color:var(--accent); text-decoration:none; font-size:13px;">Case Studies</a>
-    <a href="/services.html" style="color:var(--accent); text-decoration:none; font-size:13px;">Services</a>
-  </div>
-  <p style="font-size:11px; color:var(--muted); opacity:0.6;">© 2026 Hope Theory. All rights reserved.</p>
-</footer>
+</section>
+<section>
+<h2>Selected Projects</h2>
+<div class="entry">
+<div class="project-title">AI Lead Hunter — Prospect Research &amp; Sales-Enablement Workflow</div>
+<div class="project-meta">Python · local dashboard · JSON records · schema checks · HTML/CSS/JavaScript</div>
+<p>Local-first prototype for organizing prospect records, deduplicating leads, checking supplied websites, tracking evidence, applying heuristic qualification, and preparing demo previews, ROI scenarios, and outreach drafts. External outreach remains human-approved. Current limitations: discovery is seeded/manual rather than dependable live search; demos are scripted; scoring is heuristic.</p>
+</div>
+<div class="entry">
+<div class="project-title">BugSmasher — Full-Stack Browser Game</div>
+<div class="project-meta">React 19 · TypeScript · Canvas 2D · Firebase · PWA</div>
+<p>Built progression, achievements, authentication, server-validated score submission, session controls, rate limiting, offline support, automated tests, and GitHub Actions workflows.</p>
+</div>
+<div class="entry">
+<div class="project-title">RollON — E-Commerce Storefront Demonstration</div>
+<div class="project-meta">React 19 · TypeScript · Vite · Tailwind CSS · Zustand · React Query · Zod · Vitest · Playwright</div>
+<p>Implemented catalog, cart, product variants, checkout flow, and admin UI with validation, accessibility and automated testing. Checkout is a demonstration and is not connected to live payment processing.</p>
+</div>
+<div class="entry">
+<div class="project-title">JG Mart — Bilingual Hyperlocal Grocery PWA Prototype</div>
+<div class="project-meta">JavaScript · Supabase/PostgreSQL · Service Worker · WhatsApp ordering workflow</div>
+<p>Bangla/English grocery workflow concept with product browsing, order tracking, and operator dispatch. Designed as a pilot concept; not represented as a proven live business.</p>
+</div>
+<div class="entry">
+<div class="project-title">Hishab Sathi — Bangla-First Bookkeeping Prototype</div>
+<div class="project-meta">React · TanStack · TypeScript · IndexedDB · Python/FastAPI/SQLite legacy MVP</div>
+<p>Local-first bookkeeping prototype covering ledger entries, inventory, customer dues, and backup/restore. Pre-production; no verified cross-device sync or production voice-AI capability is claimed.</p>
+</div>
+<div class="entry">
+<div class="project-title">HTL ServeAI — Multi-Tenant Restaurant Platform Foundation</div>
+<div class="project-meta">Next.js · TypeScript · Supabase/PostgreSQL · RLS · integration/browser tests</div>
+<p>Pre-production foundation for authentication, onboarding, tenant-scoped data access, and security testing. AI waiter, payments, and full order-to-kitchen workflow are not represented as complete.</p>
+</div>
+<div class="entry">
+<div class="project-title">SocialsManager — Social Management Application Foundation</div>
+<div class="project-meta">React · TypeScript · Redux Toolkit · Node.js · Express · PostgreSQL · Docker · Jest/Supertest</div>
+<p>Application foundation with JWT authentication, migrations, backend tests, and CI. Frontend/backend integration and broader product features remain incomplete.</p>
+</div>
+</section>
+<section>
+<h2>Education</h2>
+<div class="entry-head"><strong>BSc in Computer Science &amp; Engineering · Ahsanullah University of Science and Technology</strong><span class="date">2012–2017</span></div>
+</section>
+<section>
+<h2>Additional</h2>
+<p class="summary"><strong>Languages:</strong> Bengali (native), English (fluent; self-reported). <strong>Location:</strong> Dhaka, Bangladesh (UTC+6). Open to remote opportunities subject to employer location and work-authorization requirements.</p>
+</section>
+<div class="footer">Project descriptions distinguish live demonstrations, prototypes, and pre-production foundations. No unverified revenue, client, adoption, or model-performance outcomes are claimed.</div>
+</main>
 </body>
 </html>
