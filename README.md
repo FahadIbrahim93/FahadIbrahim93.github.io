@@ -24,7 +24,7 @@ Target roles include Full-Stack Developer, AI Automation Engineer, AI Solutions 
 
 ## Built with
 
-Zero-build static HTML, CSS, and JavaScript hosted on GitHub Pages. Responsive assets, structured metadata, semantic markup, and keyboard-visible focus support the site.
+Zero-build static HTML, CSS, and JavaScript hosted on GitHub Pages. A shared editorial-industrial design system, responsive assets, structured metadata, semantic markup, and keyboard-visible focus support the site.
 
 ## Validate and deploy
 
