@@ -1203,30 +1203,9 @@
 
 </style>
 
+<link rel="stylesheet" href="/css/studio.css" />
 </head>
-<body>
-
-<!-- Loading curtain — fades out on load, signals premium from frame 1 -->
-<style id="loader-css">
-  .loader-curtain {
-    position: fixed; inset: 0; z-index: 9999;
-    background: #09090b;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity .5s ease, visibility .5s ease;
-  }
-  .loader-curtain.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-  .loader-mark {
-    width: 48px; height: 48px; opacity: 0.9;
-    animation: loader-pulse 1.2s ease-in-out infinite;
-  }
-  @keyframes loader-pulse {
-    0%, 100% { transform: scale(1); opacity: 0.7; }
-    50% { transform: scale(1.08); opacity: 1; }
-  }
-</style>
-<div class="loader-curtain" id="loader" aria-hidden="true">
-  <img src="/images/logo-mark.svg" alt="Fahad Ibrahim" class="loader-mark" />
-</div>
+<body class="home-page">
 
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -1236,7 +1215,7 @@
   <a href="/" class="nav-logo" aria-label="Fahad Ibrahim — home">
     <span style="color:var(--text)">Fahad Ibrahim</span><span style="color:var(--accent);font-weight:500"> / Founder, HTL</span>
   </a>
-  <button class="nav-toggle" aria-label="Toggle navigation menu" title="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+  <button class="nav-toggle" aria-label="Toggle navigation menu" title="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">MENU</button>
   <ul class="nav-links" id="nav-menu">
     <li><a href="#work">Work</a></li>
     <li><a href="#case-study">Case Study</a></li>
@@ -1252,13 +1231,6 @@
 
 <!-- HERO -->
 <section class="hero" aria-label="Introduction">
-  <div class="hero-bg" aria-hidden="true">
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-mesh-orb o1"></div>
-    <div class="hero-mesh-orb o2"></div>
-    <div class="hero-mesh-orb o3"></div>
-    <div class="hero-mouse-light"></div>
-  </div>
   <div class="hero-content">
     <div class="hero-eyebrow"><span class="dot" aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#B8892F;"></span> FOUNDER · HOPE THEORY LABS · DHAKA, BANGLADESH</div>
     <h1>Fahad Ibrahim</h1>
@@ -1403,7 +1375,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Game · Full-stack arcade</div>
-        <h3>🐞 BugSmasher</h3>
+        <h3>BugSmasher</h3>
         <p class="project-outcome">Auth, XP, achievements, live leaderboards — not currently release-certified (STATUS.md).</p>
         <p>Full-stack arcade clicker-defense game with auth, XP progression, 16 achievements, and real-time global leaderboards. Server-authoritative scoring with one-time session tokens. Offline-first PWA with cloud sync. Tests and CI tracked in repo STATUS.md (not currently certified).</p>
         <div class="tech">
@@ -1431,7 +1403,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Commerce · Storefront</div>
-        <h3>🛒 RollON</h3>
+        <h3>RollON</h3>
         <p class="project-outcome">Catalog → cart → checkout + admin.</p>
         <p>E-commerce platform with catalog, cart, variants, checkout flow, and admin dashboard. Config-driven branding, CSP-hardened, WCAG 2.1 AA accessible.</p>
         <div class="tech">
@@ -1459,7 +1431,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Ops · Hyperlocal commerce</div>
-        <h3>🛵 JG Mart</h3>
+        <h3>JG Mart</h3>
         <p class="project-outcome">Pilot target ~1,700-family complex — WhatsApp order + dispatch panel (not proven usage).</p>
         <p>Hyperlocal grocery delivery PWA built for a 1,700-family residential complex in Japan Garden City, Dhaka (pilot target, not proven usage). WhatsApp-native ordering, bilingual (বাংলা/EN), 82 products across 10 categories, order tracking, and operator dispatch panel. Zero-framework, offline-cached.</p>
         <div class="tech">
@@ -1486,7 +1458,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Game · Viral mini</div>
-        <h3>🎮 Nix — Timeline Dodge</h3>
+        <h3>Nix — Timeline Dodge</h3>
         <p class="project-outcome">Single-file canvas game, zero deps, MIT — built for short skill sessions.</p>
         <p>Single-file viral mini-game in vanilla HTML/JS and Canvas — zero dependencies, MIT licensed. Dodge the timeline, collect hearts, evolve Nix. WebAudio synth SFX, shareable scores, PWA-ready. Built for social virality and short skill sessions.</p>
         <div class="tech">
@@ -1514,7 +1486,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Game · Zero-build arcade</div>
-        <h3>🚀 EMBERFALL</h3>
+        <h3>EMBERFALL</h3>
         <p class="project-outcome">Free browser space shooter with a global leaderboard on Supabase. Eight worlds, works offline.</p>
         <p>Play as a guest with no sign-up, or create an account to post Endless and Daily runs to the global boards on Supabase. On phones you drag to fly, with on-screen DASH and PULSE buttons. Plain HTML5 Canvas with procedural audio and no build step. Nothing to install. MIT licensed.</p>
         <div class="tech">
@@ -1543,7 +1515,7 @@
       </div>
       <div class="project-body">
         <div class="project-cat">Ops · Local marketplace MVP</div>
-        <h3>🏠 To-Let BD</h3>
+        <h3>To-Let BD</h3>
         <p class="project-outcome">Dhaka rental landing — phone-verified listings concept; MVP landing, not a full marketplace backend.</p>
         <p>Mobile-first residential rental landing for Dhaka. Owner/agent tagging and auto-expiring listing UX on a static HTML/CSS/JS deploy. Honest scope: marketing/MVP surface, not production brokerage ops.</p>
         <div class="tech">
@@ -1944,10 +1916,6 @@
   </p>
 </footer>
 
-<!-- Ambient layers -->
-<div class="grain" aria-hidden="true"></div>
-<div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
 <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="18 15 12 9 6 15"></polyline>
@@ -1977,19 +1945,6 @@
     });
   }, 1500);
 
-  // Loader curtain — dismiss immediately on load, max 2.5s safety
-  (function () {
-    var loader = document.getElementById('loader');
-    if (!loader) return;
-    function hide() { loader.classList.add('hidden'); }
-    if (document.readyState === 'complete') {
-      setTimeout(hide, 180);
-    } else {
-      window.addEventListener('load', function () { setTimeout(hide, 180); });
-      setTimeout(hide, 2500); // safety timeout
-    }
-  })();
-
   // Mobile nav toggle
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.getElementById('nav-menu');
@@ -2005,6 +1960,22 @@
     toggle.setAttribute('aria-label', 'Open navigation menu');
     toggle.setAttribute('title', 'Open navigation menu');
   }));
+
+  const progress = document.getElementById('scroll-progress');
+  const backToTop = document.getElementById('backToTop');
+  function updateScrollChrome() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = 'scaleX(' + (scrollable > 0 ? window.scrollY / scrollable : 0) + ')';
+    if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', updateScrollChrome, { passive: true });
+  if (backToTop) {
+    backToTop.addEventListener('click', () => window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    }));
+  }
+  updateScrollChrome();
 </script>
 
 <script>
@@ -2090,28 +2061,6 @@
     sections.forEach(function (s) { obs.observe(s.section); });
   })();
 
-  // Hero mouse-reactive light (desktop only)
-  (function () {
-    const light = document.querySelector('.hero-mouse-light');
-    if (!light || window.matchMedia('(pointer: coarse)').matches) return;
-    let target = { x: 0.5, y: 0.5 };
-    let current = { x: 0.5, y: 0.5 };
-
-    document.querySelector('.hero').addEventListener('mousemove', function (e) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      target.x = (e.clientX - rect.left) / rect.width;
-      target.y = (e.clientY - rect.top) / rect.height;
-    });
-
-    function tick() {
-      current.x += (target.x - current.x) * 0.08;
-      current.y += (target.y - current.y) * 0.08;
-      light.style.background = 'radial-gradient(circle 340px at ' + (current.x * 100) + '% ' + (current.y * 100) + '%, rgba(255,255,255,0.07), transparent 60%)';
-      requestAnimationFrame(tick);
-    }
-    tick();
-  })();
-
   // Manifesto headline — stagger word reveal on scroll
   (function () {
     const headline = document.querySelector('.manifesto-headline');
@@ -2142,15 +2091,5 @@
     observer.observe(headline);
   })();
 </script>
-<!-- Motion orchestration: GSAP + Lenis + ScrollTrigger (vendored, deferred) -->
-<script src="/js/vendor/gsap.min.js" defer></script>
-<script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/js/vendor/lenis.min.js" defer></script>
-<script src="/js/cinematic.js" defer></script>
-<!-- Pointer interactions: cursor, magnetic, tilt (vanilla, self-guarding) -->
-<script src="/js/motion.js" defer></script>
-<!-- WebGL hero (Three.js module, self-guarding) -->
-<script type="module" src="/js/hero-scene.js"></script>
-
 </body>
 </html>
