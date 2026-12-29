@@ -1,8 +1,8 @@
-# Fahad Ibrahim — Portfolio
+# Fahad Ibrahim — Founder Portfolio
 
-Professional portfolio for **Fahad Ibrahim**, a full-stack developer and independent product builder at Hope Theory in Dhaka, Bangladesh.
+Professional portfolio for **Fahad Ibrahim**, founder of Hope Theory Labs and a full-stack product engineer in Dhaka, Bangladesh.
 
-**Positioning:** Full-Stack Developer | AI Automation & Product Engineering
+**Positioning:** Founder · Product Engineering · Applied AI · Business Automation
 
 [Live portfolio](https://fahadibrahim93.github.io) · [Web résumé](https://fahadibrahim93.github.io/resume.html) · [PDF résumé](https://fahadibrahim93.github.io/Fahad_Ibrahim_Resume.pdf) · [GitHub](https://github.com/FahadIbrahim93) · [LinkedIn](https://linkedin.com/in/hopetheory-)
 
