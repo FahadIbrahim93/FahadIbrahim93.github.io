@@ -6,14 +6,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Production case studies from Fahad Ibrahim: BugSmasher, RollON, JG Mart, Emberfall, Insectiles. Metrics, decisions, outcomes." />
+<meta name="description" content="Production case studies from Fahad Ibrahim: Verba, AI Lead Hunter, BugSmasher, RollON, JG Mart, Emberfall, Insectiles. Metrics, decisions, outcomes." />
 <meta name="theme-color" content="#09090b" />
 <!-- Open Graph -->
 <meta property="og:url" content="https://fahadibrahim93.github.io/case-studies.html" />
-<meta property="og:description" content="Production case studies: BugSmasher, RollON, JG Mart, Emberfall. Metrics, decisions, outcomes." />
+<meta property="og:description" content="Production case studies: Verba, BugSmasher, RollON, JG Mart, Emberfall. Metrics, decisions, outcomes." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://fahadibrahim93.github.io/images/og.png" />
-<meta name="twitter:description" content="Production case studies: BugSmasher, RollON, JG Mart, Emberfall, Insectiles. Metrics, architecture decisions, outcomes." />
+<meta name="twitter:description" content="Production case studies: Verba, BugSmasher, RollON, JG Mart, Emberfall, Insectiles. Metrics, architecture decisions, outcomes." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
@@ -106,6 +106,36 @@
 </header>
 
 <main>
+  <div class="case">
+    <h2>Verba</h2>
+    <div class="meta">Production live voice AI interpreter · React 19 + TypeScript + Gemini Live + WebAudio DSP + Firebase · GitHub: HopeTheoryLabs/Verba-</div>
+    <div style="margin-top: 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+      <picture>
+        <source srcset="/images/case-studies/verba-800.webp" type="image/webp" media="(min-width: 800px)" />
+        <source srcset="/images/case-studies/verba-400.webp" type="image/webp" />
+        <img src="/images/case-studies/verba-400.webp" alt="Verba live voice interpreter studio console displayed on a smartphone and tablet" loading="lazy" decoding="async" width="1200" height="675" style="width: 100%; height: auto; display: block;" />
+      </picture>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="val">9.6/10</div><div class="lbl">Audit Score</div></div>
+      <div class="metric"><div class="val">19</div><div class="lbl">Languages</div></div>
+      <div class="metric"><div class="val">41 KB</div><div class="lbl">Main JS (gz)</div></div>
+      <div class="metric"><div class="val">171</div><div class="lbl">CI Checks</div></div>
+    </div>
+    <p>Real-time two-way AI voice interpreter engineered from a 3.8/10 adversarial audit baseline to a 9.6/10 production studio console for hotels, guesthouses, tour operators, and multilingual teams. Supports 19 spoken languages, 5 UI locales (EN, BN, ES, JA, AR RTL), Face-to-Face Counter Mode, Full-Screen Show Card, and 67 offline phrases.</p>
+    <ul>
+      <li>WebAudio DSP <code>SpeechTurnGate</code> (512 ms pre-roll, adaptive noise floor, &lt;240 ms click rejection, half-duplex echo guard) + 32-band logarithmic FFT diagnostics</li>
+      <li>Stateless 30-second single-use HMAC-SHA256 WebSocket tickets, Firebase RS256 auth, CSWSH Origin checks, rate limits, and 4/5 audited Firestore rules</li>
+      <li>−63% PWA initial precache (4,374 KiB → 1,619.5 KiB) via lazy Workbox runtime caching and −51% main JS entry (41.07 KB gz), 90 ms edge TTFB</li>
+      <li>171 automated checks across 4 CI layers (119 unit + 21 Firestore emulator + 22 Chromium/WebKit Playwright &amp; WCAG 2.2 AA axe-core + 9 live smoke)</li>
+    </ul>
+    <div class="links">
+      <a href="/case-study-verba.html">Read Case Study</a>
+      <a href="https://verba-htl.vercel.app/" target="_blank" rel="noopener">Open Live</a>
+      <a href="https://github.com/HopeTheoryLabs/Verba-" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
   <div class="case">
     <h2>AI Lead Hunter</h2>
     <div class="meta">Experimental sales-enablement prototype · Python + JSON + HTML/CSS/JavaScript · GitHub: FahadIbrahim93/ai-lead-hunter</div>
@@ -347,6 +377,7 @@
     <a class="ghost" href="/services.html">View Services</a>
   </div>
   <p style="margin-top:24px; font-size:12px; color:var(--muted);">
+    <a href="/case-study-verba.html">Verba</a> · 
     <a href="/article-bugsmasher-architecture.html">BugSmasher Deep Dive</a> · 
     <a href="/article-rollon-ecommerce-architecture.html">RollON Deep Dive</a> · 
     <a href="/article-jgmart-offline-first.html">JG Mart Deep Dive</a> · 
