@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Verba Case Study — Enterprise Live Voice AI Interpreter | Fahad Ibrahim</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Case study: Verba — a real-time two-way AI voice interpreter engineered from a 3.8/10 audit baseline to a 9.6/10 production studio console. 19 languages, 5 UI locales (including Bangla &amp; Arabic RTL), WebAudio DSP, 171 CI checks, 41 KB gz bundle, $0/mo live infra." />
+<meta name="theme-color" content="#09090b" />
+<meta name="color-scheme" content="dark" />
+<!-- Open Graph -->
+<meta property="og:url" content="https://fahadibrahim93.github.io/case-study-verba.html" />
+<meta property="og:title" content="Verba Case Study — Real-Time Live Voice AI Interpreter | Fahad Ibrahim" />
+<meta property="og:description" content="Engineering Verba from a 3.8/10 prototype to a 9.6/10 production voice interpreter: WebAudio DSP, stateless HMAC-SHA256 WebSocket tickets, 171 CI checks, -63% PWA precache, WCAG 2.2 AA." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://fahadibrahim93.github.io/images/verba-1200.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta property="og:image:alt" content="Verba live voice interpreter studio console on smartphone and tablet" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://fahadibrahim93.github.io/images/verba-1200.webp" />
+<meta name="twitter:description" content="Real-time two-way AI voice interpreter. 19 languages, 5 UI locales, WebAudio DSP, 171 CI checks, 41 KB gz bundle." />
+<link rel="canonical" href="https://fahadibrahim93.github.io/case-study-verba.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #0f0f12;
+    --card: #141418;
+    --card2: #1a1a1f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --accent: #c8a97e;
+    --accent-glow: rgba(200,169,126,0.15);
+    --gold: #c8a97e;
+    --amber: #fbbf24;
+    --violet: #8b5cf6;
+    --violet-glow: rgba(139,92,246,0.12);
+    --green: #34d399;
+    --vermilion: #ff6b4f;
+    --text: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --muted: #71717a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+  a { color: var(--accent); text-decoration:none; }
+  a:hover { text-decoration: underline; }
+
+  header { padding:28px 32px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  header .brand { font-size:18px; font-weight:800; letter-spacing:-0.5px; }
+  header a.back { font-size:13px; font-weight:600; padding:8px 14px; border:1px solid var(--border); border-radius:8px; }
+
+  .hero { max-width:900px; margin:0 auto; padding:56px 32px 24px; }
+  .hero .kicker { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--green); margin-bottom:14px; }
+  .hero h1 { font-size:clamp(30px,5vw,46px); font-weight:900; letter-spacing:-1.5px; line-height:1.1; margin-bottom:16px; }
+  .hero .sub { font-size:17px; color:var(--text-secondary); max-width:740px; }
+  .hero .tags { margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; }
+  .hero .tag { font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 10px; border:1px solid var(--border); border-radius:6px; color:var(--accent); background:rgba(200,169,126,0.05); }
+
+  .shot { margin:24px 0 0; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--card); }
+  .shot img { width:100%; height:auto; display:block; }
+
+  main { max-width:900px; margin:0 auto; padding:16px 32px 64px; }
+  section { margin-top:44px; }
+  section h2 { font-size:24px; font-weight:800; letter-spacing:-0.5px; margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+  section h2 .num { font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--violet); font-weight:600; }
+  section .lead { color:var(--text-secondary); font-size:15px; margin-bottom:18px; }
+  section p { font-size:15px; color:var(--text); margin-bottom:14px; }
+  section p.dim { color:var(--muted); }
+
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:20px 0; }
+  .metric { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 16px; text-align:center; }
+  .metric .val { font-size:24px; font-weight:800; font-family:'JetBrains Mono',monospace; color:var(--green); }
+  .metric .lbl { font-size:10px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1.5px; margin-top:6px; }
+
+  .callout { background:var(--card2); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; padding:18px 20px; margin:18px 0; }
+  .callout.warn { border-left-color:var(--amber); }
+  .callout .t { font-weight:700; font-size:14px; margin-bottom:6px; color:var(--accent); }
+  .callout.warn .t { color:var(--amber); }
+  .callout p { font-size:14px; color:var(--text-secondary); margin:0; }
+
+  ul.clean { list-style:none; margin:8px 0 4px; }
+  ul.clean li { padding:7px 0 7px 22px; position:relative; font-size:14.5px; color:var(--text); }
+  ul.clean li::before { content:'▹'; position:absolute; left:0; color:var(--green); font-weight:700; }
+  ul.clean li b { color:var(--accent); font-weight:600; }
+
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); }
+  th { color:var(--text-secondary); font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:1px; }
+  td.mono { font-family:'JetBrains Mono',monospace; color:var(--green); }
+  td.delta { font-family:'JetBrains Mono',monospace; color:var(--accent); font-weight:600; }
+  td.dim { color:var(--text-secondary); }
+
+  .cta { margin-top:48px; display:flex; gap:12px; flex-wrap:wrap; }
+  .cta a { padding:12px 20px; border-radius:10px; font-weight:700; font-size:14px; }
+  .cta .primary { background:var(--accent); color:#04141a; }
+  .cta .ghost { border:1px solid var(--border); color:var(--accent); }
+
+  footer { text-align:center; padding:40px 24px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  .case-nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:44px; padding-top:24px; border-top:1px solid var(--border); }
+  .case-nav-prev, .case-nav-next { font-size:13px; font-weight:600; color:var(--accent); }
+  footer strong { color:var(--accent); }
+
+  .arch-diagram { margin: 24px 0; padding: 20px; background: rgba(9,9,11,0.6); border: 1px solid var(--border); border-radius: 12px; }
+  .arch-layer { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .arch-box { padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; line-height: 1.5; text-align: center; min-width: 155px; }
+  .arch-box.frontend { background: rgba(200,169,126,.06); border-color: rgba(200,169,126,.3); }
+  .arch-box.state { background: rgba(168,85,247,.06); border-color: rgba(168,85,247,.3); }
+  .arch-box.backend { background: rgba(52,211,153,.06); border-color: rgba(52,211,153,.3); }
+  .arch-arrow { font-size: 20px; color: var(--accent); font-weight: 700; }
+  .arch-caption { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 12px; font-family: 'JetBrains Mono', monospace; }
+
+  @media (max-width:768px){ header,.hero,main{padding-left:18px;padding-right:18px;} .hero{padding-top:36px;} }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Verba by Hope Theory Labs",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, iOS, Android (PWA)",
+  "description": "Real-time two-way AI voice interpreter engineered from a 3.8/10 adversarial audit baseline to a 9.6/10 production studio console for hospitality, tourism, and multilingual teams.",
+  "keywords": "live voice AI, Gemini Live, WebAudio DSP, WebSockets, HMAC-SHA256, React 19, TypeScript, Firebase, PWA, WCAG 2.2 AA, hospitality technology",
+  "author": {
+    "@type": "Person",
+    "name": "Fahad Ibrahim",
+    "url": "https://fahadibrahim93.github.io/"
+  },
+  "url": "https://verba-htl.vercel.app/",
+  "image": "https://fahadibrahim93.github.io/images/verba-1200.webp"
+}
+</script>
+<link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body>
+<header>
+  <div class="brand">fahad<span style="color:var(--accent)">.ibrahim</span></div>
+  <a class="back" href="/case-studies.html">← All Case Studies</a>
+</header>
+
+<div class="hero">
+  <div class="kicker">Case Study · Production Voice AI · Hope Theory Labs</div>
+  <h1>Verba — engineering a real-time voice interpreter from a 3.8/10 prototype to a 9.6/10 production console</h1>
+  <p class="sub">A browser-based, two-way live voice interpreter built for hotels, guesthouses, tour operators, and international conversations across 19 languages — featuring custom WebAudio DSP, stateless HMAC-SHA256 WebSocket tickets, 5 UI locales (including Bangla &amp; Arabic RTL), 67 offline phrases, and 171 automated checks across four CI layers.</p>
+  <div class="tags">
+    <span class="tag">React 19</span>
+    <span class="tag">TypeScript</span>
+    <span class="tag">Gemini Live Audio</span>
+    <span class="tag">WebAudio DSP</span>
+    <span class="tag">Express + WS</span>
+    <span class="tag">Firebase</span>
+    <span class="tag">WCAG 2.2 AA</span>
+    <span class="tag">Offline PWA</span>
+  </div>
+</div>
+
+<main>
+  <div class="shot">
+    <picture>
+      <source srcset="/images/case-studies/verba-800.webp" type="image/webp" media="(min-width: 800px)" />
+      <source srcset="/images/case-studies/verba-400.webp" type="image/webp" />
+      <img src="/images/case-studies/verba-400.webp" alt="Verba live voice interpreter studio console displayed on a smartphone and tablet on a hotel front desk" loading="eager" decoding="async" width="1200" height="675" />
+    </picture>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="val">9.6/10</div><div class="lbl">Audit Score (up from 3.8)</div></div>
+    <div class="metric"><div class="val">41.1 KB</div><div class="lbl">Main JS (gzip, −51%)</div></div>
+    <div class="metric"><div class="val">171</div><div class="lbl">Automated CI Checks</div></div>
+    <div class="metric"><div class="val">90 ms</div><div class="lbl">Live Edge TTFB</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="t">⚡ Key Engineering Decisions</div>
+    <p><b>Zero browser API keys:</b> moved all Gemini REST and live WebSocket audio traffic behind an authenticated Express proxy with 30-second single-use HMAC-SHA256 tickets. <b>Client-side DSP:</b> built a 512 ms pre-roll <code>SpeechTurnGate</code> with adaptive noise floor tracking and half-duplex echo suppression so lobby background noise never triggers false turns. <b>Aggressive asset &amp; bundle discipline:</b> slashed PWA precache by 63% (4,374 KiB → 1,619.5 KiB) via lazy Workbox runtime caching and bundle budgets in CI. <b>Hospitality-first UX:</b> shipped Face-to-Face Counter Mode, Full-Screen Show Card, Polite/Casual register controls, and 67 offline phrases.</p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span> The adversarial audit &amp; problem</h2>
+    <p class="lead">Instead of decorating a prototype, I ran a brutal 8-dimension security, audio, architecture, and accessibility audit first.</p>
+    <p>Verba began as a functional AI Studio voice-translation prototype — and like most AI prototypes, it looked impressive in a quiet room but carried serious production risks: browser-exposed API credentials, unbounded live WebSocket spend, a monolithic ~1,700-line view duplicating session logic, a 4.37 MB service-worker precache, zero Firestore security rule tests, and subtle WCAG contrast failures.</p>
+    <p>Across four structured hardening releases (<code>v1.3.0</code> on <code>main</code>), every single gap was systematically remediated, automated in CI, and verified against live production traffic.</p>
+    <table>
+      <tr><th>Dimension</th><th>Baseline</th><th>Production</th><th>Verified Evidence</th></tr>
+      <tr><td>Security &amp; Auth</td><td class="dim">2.5 / 10</td><td class="mono">9.6 / 10</td><td class="dim">Firebase RS256 JWT, 30s HMAC-SHA256 WS tickets, CSWSH Origin checks, 4/5 audited Firestore rules, 0 prod vulns</td></tr>
+      <tr><td>Real-Time Audio DSP</td><td class="dim">4.5 / 10</td><td class="mono">9.5 / 10</td><td class="dim">512 ms pre-roll <code>SpeechTurnGate</code>, adaptive noise floor, &lt;240 ms click rejection, 32-band FFT, echo guard</td></tr>
+      <tr><td>Performance &amp; PWA</td><td class="dim">4.0 / 10</td><td class="mono">9.7 / 10</td><td class="dim">Main JS 41.07 KB gz (−51%), PWA precache 1,619.5 KiB (−63%), 90 ms edge TTFB, 0 CLS</td></tr>
+      <tr><td>Accessibility &amp; i18n</td><td class="dim">4.0 / 10</td><td class="mono">9.7 / 10</td><td class="dim">0 WCAG 2.2 AA violations (light &amp; dark via axe-core), 5 UI locales (EN, BN, ES, JA, AR RTL)</td></tr>
+      <tr><td>Testing &amp; CI Gates</td><td class="dim">2.0 / 10</td><td class="mono">9.6 / 10</td><td class="dim">171 checks: 119 unit + 21 Firestore emulator + 22 Playwright/axe (Chromium &amp; WebKit) + 9 live smoke</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> System architecture &amp; stateless WebSocket auth</h2>
+    <p class="lead">Browsers never hold the Gemini key, and WebSocket upgrades stay strictly authenticated without server-side session stickiness.</p>
+    <div class="arch-diagram">
+      <div class="arch-layer">
+        <div class="arch-box frontend">Studio Console PWA<br/>WebAudio DSP · 32-band FFT<br/>Offline Phrasebook (67)</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box state">Express / Edge Proxy<br/>Firebase RS256 JWT<br/>HMAC-SHA256 WS Tickets</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box backend">Gemini 2.5 Live Audio<br/>19 Languages<br/>Firestore Owner History</div>
+      </div>
+      <p class="arch-caption">Verba: browser DSP → stateless ticketed proxy + quotas → Gemini Live &amp; Firestore</p>
+    </div>
+    <ul class="clean">
+      <li><b>Single-use HMAC-SHA256 WebSocket tickets</b> — browsers exchange a verified Firebase ID token over HTTPS for a 30-second, UID-bound signed ticket before opening <code>/ws/translate</code>, preventing long-lived token exposure in URLs and surviving stateless cold starts</li>
+      <li><b>Server-side cost guardrails</b> — enforces 90-second idle timeout, 15-minute max session duration, per-user daily live-minute quotas, IP/UID rate limiting, and Origin checks (CSWSH protection)</li>
+      <li><b>Observability &amp; edge headers</b> — every request carries an echoed <code>X-Request-Id</code> correlation header, <code>Server-Timing: gen;dur=...</code> telemetry on inference routes, strict CSP, HSTS, COOP, and <code>X-Frame-Options: SAMEORIGIN</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> Client-side WebAudio DSP &amp; studio diagnostics</h2>
+    <p class="lead">Voice AI fails in real hotels when ambient lobby noise or speaker echo triggers endless false loops.</p>
+    <ul class="clean">
+      <li><b>512 ms pre-roll ring buffer</b> — <code>SpeechTurnGate</code> retains the half-second before speech onset so first syllables are never clipped</li>
+      <li><b>Adaptive noise floor &amp; click rejection</b> — dynamically tracks room noise and rejects transient mic bumps shorter than 240 ms</li>
+      <li><b>Half-duplex echo guard</b> — automatically gates microphone ingress while translated speech plays back on shared front-desk speakers</li>
+      <li><b>Live broadcast diagnostics</b> — 32-band logarithmic FFT spectrum analyzer paired with real-time dBFS, end-of-speech latency, jitter, and buffer health telemetry</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Performance, PWA precache &amp; WCAG 2.2 AA polish</h2>
+    <p class="lead">Every kilobyte and contrast ratio is now guarded by CI — not manual memory.</p>
+    <ul class="clean">
+      <li><b>−63% PWA initial precache</b> — pruned 526 KB of unused staging assets and moved 2.4 MB of editorial photography out of Workbox precache into lazy <code>CacheFirst</code> runtime caching (<code>4,374.3 KiB</code> → <code>1,619.5 KiB</code>), locked by a hard <code>≤ 2,048 KiB</code> budget gate in <code>scripts/check-budgets.mjs</code></li>
+      <li><b>−51% main JavaScript entry</b> — decomposed duplicated 1,700-LOC views into a unified <code>useLiveSession</code> hook and lazy-loaded route/modal chunks (<code>41.07 KB</code> gzipped)</li>
+      <li><b>Zero WCAG 2.2 AA violations</b> — audited in both light and dark modes across Chromium and WebKit via <code>@axe-core/playwright</code>, including contrast fixes (<code>#595751</code> / <code>#C42E15</code> light, <code>#A3A19A</code> / <code>#FF6B4F</code> dark), <code>label-content-name-mismatch</code> compliance, and full Arabic <code>dir="rtl"</code> layout mirroring</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Hospitality &amp; tourism B2B wedge</h2>
+    <p class="lead">Instead of competing with free consumer translators, Verba is built for front desks, tour guides, and venues serving international guests.</p>
+    <ul class="clean">
+      <li><b>Face-to-Face Counter Mode</b> — dual split-screen layout built for two people across a hotel reception desk or restaurant table</li>
+      <li><b>Full-Screen Show Card &amp; Polite/Casual register</b> — readable large-type output for noisy lobbies plus register control critical for Japanese, Korean, Arabic, and Bangla etiquette</li>
+      <li><b>9 offline phrasebook packs (67 phrases)</b> — negation-safe phrase matching that stays usable on remote tours when mobile coverage drops</li>
+    </ul>
+    <div class="callout warn">
+      <div class="t">Honest Infrastructure &amp; Commercial Scope</div>
+      <p>Live production at <code>verba-htl.vercel.app</code> currently runs on a <b>$0/month</b> free stack (Vercel Hobby Fluid Compute + Firebase Spark + Google AI Studio free tier) for demonstrations and early validation, verified 9/9 on live smoke tests. Moving to paid multi-hotel volume requires switching the WebSocket proxy to Cloud Run (<code>--timeout=3600</code>), a paid Gemini API key, and persistent Firestore minute-pack quotas — already architected with zero application rewrite. AI-assisted interpretation is explicitly disclaimed as non-certified for medical, legal, or emergency use.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="primary" href="https://verba-htl.vercel.app/" target="_blank" rel="noopener">Open Verba Live</a>
+    <a class="ghost" href="https://github.com/HopeTheoryLabs/Verba-" target="_blank" rel="noopener">Source on GitHub</a>
+    <a class="ghost" href="https://hopetheorylabs.vercel.app/verba" target="_blank" rel="noopener">Hospitality Launch Page</a>
+    <a class="ghost" href="/case-studies.html">All Case Studies</a>
+  </div>
+
+  <nav class="case-nav" aria-label="Case study navigation">
+    <a class="case-nav-prev" href="/case-studies.html">← All Case Studies</a>
+    <a class="case-nav-next" href="/case-study-emberfall.html">EMBERFALL →</a>
+  </nav>
+</main>
+
+<footer>
+  <p>Built by <strong>Fahad Ibrahim</strong> · <strong>Hope Theory Labs</strong> ☤</p>
+  <p style="margin-top:8px;font-size:11px;">"Never GIVE UP on your HOPES" · © 2026 Hope Theory</p>
+</footer>
+
+</body>
+</html>
